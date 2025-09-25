@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const User = () => {
   const [gender, setGender] = useState("");
@@ -11,6 +13,7 @@ const User = () => {
   // form Submission
   const handleFormSubmit = (e) => {
     e.preventDefault();
+
     // Get form data
     const fName = e.target.fName.value;
     const lName = e.target.lName.value;
@@ -18,7 +21,7 @@ const User = () => {
     const phone = e.target.phone.value;
     const newUser = { fName, lName, email, phone, gender };
 
-    // Send Data in server using post method
+    // Send Data to server
     fetch("http://localhost:3000/users", {
       method: "POST",
       headers: {
@@ -28,7 +31,16 @@ const User = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log("Data after create users", data);
+        console.log("User created:", data);
+        toast.success("User registered successfully!");
+
+        // Reset form and gender
+        e.target.reset();
+        setGender("");
+      })
+      .catch((err) => {
+        console.error("Error creating user:", err);
+        toast.error("Failed to register user. Try again.");
       });
   };
 
@@ -38,6 +50,9 @@ const User = () => {
         USER REGISTRATION FORM
       </h2>
 
+      {/* Toast Container */}
+      <ToastContainer position="top-center" autoClose={3000} />
+
       <form onSubmit={handleFormSubmit} className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:space-x-4">
           <input
@@ -45,6 +60,7 @@ const User = () => {
             name="fName"
             placeholder="First Name"
             className="w-full mb-4 sm:mb-0 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+            required
           />
 
           <input
@@ -52,6 +68,7 @@ const User = () => {
             name="lName"
             placeholder="Last Name"
             className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+            required
           />
         </div>
 
@@ -60,6 +77,7 @@ const User = () => {
           name="email"
           placeholder="Email Address"
           className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
         />
 
         <input
@@ -67,9 +85,10 @@ const User = () => {
           name="phone"
           placeholder="Phone"
           className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
         />
 
-        {/* Gender Selection - Single Select with Checkboxes */}
+        {/* Gender Selection */}
         <div>
           <label className="block mb-2 font-medium text-gray-700">Gender</label>
           <div className="flex space-x-6">
