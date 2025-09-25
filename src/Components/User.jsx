@@ -3,25 +3,41 @@ import React, { useState } from "react";
 const User = () => {
   const [gender, setGender] = useState("");
 
+  // For Gender
   const handleGenderChange = (value) => {
     setGender((prev) => (prev === value ? "" : value));
+  };
+
+  // form Submission
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+
+    // Get form data
+    const fName = e.target.fName.value;
+    const lName = e.target.lName.value;
+    const email = e.target.email.value;
+    const phone = e.target.phone.value;
+    console.log(fName, lName, email, phone, gender);
   };
 
   return (
     <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-6 sm:p-8">
       <h2 className="text-center text-2xl font-bold text-blue-700 mb-6">
-        REGISTRATION FORM
+        USER REGISTRATION FORM
       </h2>
 
-      <form className="space-y-4">
+      <form onSubmit={handleFormSubmit} className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:space-x-4">
           <input
             type="text"
+            name="fName"
             placeholder="First Name"
             className="w-full mb-4 sm:mb-0 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
+
           <input
             type="text"
+            name="lName"
             placeholder="Last Name"
             className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
@@ -29,19 +45,15 @@ const User = () => {
 
         <input
           type="email"
+          name="email"
           placeholder="Email Address"
           className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
 
         <input
-          type="text"
-          placeholder="City"
-          className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-        />
-
-        <input
-          type="text"
-          placeholder="Country"
+          type="number"
+          name="phone"
+          placeholder="Phone"
           className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
 
@@ -77,7 +89,7 @@ const User = () => {
 
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition"
+          className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition cursor-pointer"
         >
           REGISTER NOW
         </button>
