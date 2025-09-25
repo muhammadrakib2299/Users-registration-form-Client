@@ -11,13 +11,25 @@ const User = () => {
   // form Submission
   const handleFormSubmit = (e) => {
     e.preventDefault();
-
     // Get form data
     const fName = e.target.fName.value;
     const lName = e.target.lName.value;
     const email = e.target.email.value;
     const phone = e.target.phone.value;
-    console.log(fName, lName, email, phone, gender);
+    const newUser = { fName, lName, email, phone, gender };
+
+    // Send Data in server using post method
+    fetch("http://localhost:3000/users", {
+      method: "POST",
+      headers: {
+        "Content-type": "application/json",
+      },
+      body: JSON.stringify(newUser),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("Data after create users", data);
+      });
   };
 
   return (
