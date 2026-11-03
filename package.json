@@ -1,7 +1,14 @@
 {
   "name": "simple-crud-frontend",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
+  "description": "User registration form \u2014 React (Vite) + Tailwind CSS client that posts to an Express/MongoDB server.",
+  "author": "Md. Rakib (https://devrakib.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhammadrakib2299/Users-registration-form-Client.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
